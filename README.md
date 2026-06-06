@@ -1,213 +1,225 @@
-# GenPost - Social Media Auto-Poster & Content Generator 🚀
+# 🚀 GenPost - Ultimate Free Social Media Automation
 
-A comprehensive **FREE** tool for generating and posting content to social media platforms with and without API keys. Built with ❤️ for everyone!
+## 🌟 Philosophy
+**"Free to Free, Online to Online, Generate to Post!"**
+
+GenPost is a completely **FREE**, open-source social media automation suite that generates engaging content and posts automatically across multiple platforms - with or without API keys!
+
+---
 
 ## ✨ Features
 
-### 🎯 Post Generation
-- Generate text posts for any social media platform
-- Support for images, videos, and mixed media
-- AI-powered content creation (using free APIs)
-- Hashtag generation and optimization
-- Multi-language support
+### 📝 Content Generation
+- **AI-Powered Templates**: Smart post templates for each platform
+- **Multiple Topics**: Technology, motivation, news, lifestyle, business
+- **Tone Customization**: Friendly, professional, enthusiastic
+- **Auto Hashtags**: Relevant hashtags generated automatically
+- **Batch Generation**: Create multiple posts at once
+- **Video Scripts**: Generate scripts for TikTok, Reels, YouTube Shorts
 
 ### 📱 Platform Support
 
-#### With API Keys:
-- Twitter/X
-- Facebook
-- Instagram
-- LinkedIn
-- TikTok
-- Pinterest
+| Platform | With API | Without API | Status |
+|----------|----------|-------------|--------|
+| Twitter/X | ✅ Full API | ✅ Intent URLs | ✅ Ready |
+| Facebook | ✅ Graph API | ✅ Share URLs | ✅ Ready |
+| Instagram | ✅ Graph API | ✅ Manual/Bot | ✅ Ready |
+| LinkedIn | ✅ API | ✅ Manual URLs | ✅ Ready |
+| TikTok | ✅ API | ✅ Manual Upload | ✅ Ready |
+| **Telegram** | ✅ Bot API (Free!) | ✅ Bot API | ✅ **Recommended** |
+| **Discord** | ✅ Bot API (Free!) | ✅ Bot API | ✅ **Recommended** |
+| Reddit | ✅ PRAW (Free) | ✅ Submit URLs | ✅ Ready |
 
-#### Without API Keys (Web Automation):
-- Telegram (via bots)
-- Discord
-- Reddit
-- Tumblr
-- Medium
+### ⏰ Automation
+- **1-Time Setup**: Configure once, run forever
+- **Auto Scheduler**: Posts at your chosen times (9AM, 12PM, 6PM default)
+- **Cron-like Jobs**: Schedule specific times for specific platforms
+- **Smart Retry**: Auto-retry on failures with exponential backoff
+- **Rate Limiting**: Respects platform limits
 
-### 🎬 Video Generation Methods
+### 🎥 Video Generation
+- **Google Colab**: Free GPU-accelerated notebook generation
+- **Local FFmpeg**: Create videos locally
+- **MoviePy Integration**: Python-based video editing
+- **Telegram Bots**: Share videos via Telegram
 
-1. **Google Colab Integration** - Free GPU-accelerated video rendering
-2. **Telegram Bots** - Automated video creation and sharing
-3. **FFmpeg Online** - Browser-based video editing
-4. **Canva API** - Free tier for template-based videos
-5. **MoviePy** - Local video generation
-6. **Pillow + OpenCV** - Image-to-video conversion
+---
 
-### 💰 Completely Free Philosophy
-- No paid subscriptions required
-- Uses free tiers of APIs
-- Open-source and community-driven
-- Runs entirely online or locally
-- Free to free, online to online, generate to post! ❤️
+## 🏗️ Architecture
 
-## 🛠️ Installation
+```
+genpost/
+├── __init__.py              # Package initialization
+├── main.py                  # CLI entry point
+├── core/
+│   ├── generator.py         # Content generation engine
+│   ├── poster.py            # Platform posting engine
+│   └── manager.py           # Main orchestrator
+├── engines/                 # Platform-specific engines
+├── scheduler/
+│   └── auto_scheduler.py    # Time-based automation
+├── utils/
+│   ├── config.py            # Configuration management
+│   └── logger.py            # Logging utilities
+└── data/                    # Generated content storage
+```
 
+---
+
+## ⚡ Quick Start
+
+### 1. Install Dependencies
 ```bash
+cd /workspace
 pip install -r requirements.txt
 ```
 
-## 🚀 Quick Start
-
-### Basic Usage
-
-```python
-from social_poster import SocialMediaManager
-
-# Initialize
-manager = SocialMediaManager()
-
-# Generate a post
-post = manager.generate_post(
-    topic="AI technology",
-    platform="twitter",
-    tone="friendly"
-)
-
-# Post with API key
-manager.post_with_api(
-    platform="twitter",
-    content=post,
-    api_key="your_api_key"
-)
-
-# Post without API key (web automation)
-manager.post_without_api(
-    platform="reddit",
-    content=post,
-    credentials={"username": "user", "password": "pass"}
-)
-
-# Generate video
-video = manager.generate_video(
-    method="google_colab",
-    script="Your video script here",
-    images=["image1.jpg", "image2.jpg"]
-)
+### 2. One-Time Setup (Optional but Recommended)
+```bash
+PYTHONPATH=/workspace:$PYTHONPATH python3 -m genpost.main --setup
 ```
 
-### Advanced Usage
+This interactive setup helps you configure:
+- Telegram bot token (100% free via @BotFather)
+- Discord bot token (100% free)
+- Twitter/Facebook API keys (optional)
+- Posting schedule
 
-```python
-# Batch posting
-posts = manager.generate_batch_posts(
-    topics=["AI", "Technology", "Future"],
-    platforms=["twitter", "linkedin", "facebook"],
-    count=5
-)
-
-# Schedule posts
-manager.schedule_post(
-    platform="instagram",
-    content=post,
-    scheduled_time="2024-01-01 12:00:00"
-)
-
-# Generate video from Colab
-colab_url = manager.setup_google_colab_video_gen(
-    script="Amazing video content",
-    music="upbeat",
-    duration=30
-)
+### 3. Start Auto Scheduler
+```bash
+PYTHONPATH=/workspace:$PYTHONPATH python3 -m genpost.main --auto
 ```
 
-## 📋 Configuration
+The scheduler will:
+- Generate fresh content at scheduled times
+- Post to all enabled platforms
+- Run continuously in the background
 
-Create a `config.json` file in the root directory:
+---
+
+## 📖 Usage Examples
+
+### Generate Posts
+```bash
+# Generate a single post
+PYTHONPATH=/workspace:$PYTHONPATH python3 -m genpost.main --generate --type post -t technology -p twitter
+
+# Generate batch of posts
+PYTHONPATH=/workspace:$PYTHONPATH python3 -m genpost.main --generate --type batch --count 10 -t motivation
+
+# Generate video script
+PYTHONPATH=/workspace:$PYTHONPATH python3 -m genpost.main --generate --type video -t news --duration 60
+```
+
+### Post Content
+```bash
+# Post custom content to Twitter
+PYTHONPATH=/workspace:$PYTHONPATH python3 -m genpost.main --post "Your message here" -p twitter
+
+# Post to all enabled platforms
+PYTHONPATH=/workspace:$PYTHONPATH python3 -m genpost.main --post "Hello world!" -p all
+
+# Post with topic-based generation
+PYTHONPATH=/workspace:$PYTHONPATH python3 -m genpost.main --post "" -t technology -p telegram
+```
+
+### Video Generation
+```bash
+# Create Google Colab notebook for video generation
+PYTHONPATH=/workspace:$PYTHONPATH python3 -m genpost.main --colab -t technology
+
+# Upload the generated notebook to Google Colab and run!
+```
+
+### Check Status
+```bash
+PYTHONPATH=/workspace:$PYTHONPATH python3 -m genpost.main --status
+```
+
+---
+
+## 🔧 Configuration
+
+Edit `config.json` to customize:
 
 ```json
 {
-  "api_keys": {
-    "twitter": "your_twitter_api_key",
-    "facebook": "your_facebook_api_key",
-    "instagram": "your_instagram_api_key",
-    "linkedin": "your_linkedin_api_key",
-    "tiktok": "your_tiktok_api_key"
+  "platforms": {
+    "telegram": {
+      "enabled": true,
+      "use_api": true,
+      "bot_token": "YOUR_BOT_TOKEN",
+      "channel_id": "@your_channel"
+    },
+    "discord": {
+      "enabled": true,
+      "bot_token": "YOUR_BOT_TOKEN",
+      "channel_id": "CHANNEL_ID"
+    }
   },
-  "automation": {
-    "browser": "chrome",
-    "headless": true,
-    "delay_between_actions": 2
+  "scheduler": {
+    "post_times": ["09:00", "12:00", "18:00"],
+    "max_posts_per_day": 10
   },
-  "video_generation": {
-    "default_method": "google_colab",
-    "resolution": "1080p",
-    "format": "mp4",
-    "fps": 30
-  },
-  "telegram": {
-    "bot_token": "your_bot_token",
-    "channel_id": "your_channel_id"
+  "content": {
+    "default_tone": "friendly",
+    "topics": ["technology", "motivation", "news"]
   }
 }
 ```
 
-## 🎬 Video Generation Examples
+---
 
-### Using Google Colab
+## 🆓 Completely Free Philosophy
 
-```python
-# Setup Colab notebook for video generation
-colab_manager = GoogleColabVideoGen()
-notebook_url = colab_manager.create_notebook(
-    script="Welcome to our channel!",
-    images=["intro.jpg", "content1.jpg", "outro.jpg"],
-    music_type="energetic"
-)
-# Run the notebook and download the video
-video_path = colab_manager.execute_and_download(notebook_url)
-```
+GenPost is built on these principles:
+- ✅ **No subscription fees** - Ever!
+- ✅ **No hidden costs** - Everything is free
+- ✅ **Uses free API tiers** - Telegram bots, Discord bots
+- ✅ **Open source** - MIT License
+- ✅ **Community driven** - Built for everyone
 
-### Using Telegram Bot
-
-```python
-# Create a Telegram bot for video generation
-tg_bot = TelegramVideoBot(bot_token="YOUR_BOT_TOKEN")
-tg_bot.start_video_generation(
-    user_id="123456789",
-    template="slideshow",
-    images=["img1.jpg", "img2.jpg"],
-    caption="Check out this amazing video!"
-)
-```
-
-### Local Video Generation
-
-```python
-# Generate video locally using MoviePy
-video_gen = LocalVideoGenerator()
-video_path = video_gen.create_video(
-    images=["slide1.jpg", "slide2.jpg", "slide3.jpg"],
-    audio="background_music.mp3",
-    duration_per_slide=5,
-    output="my_video.mp4"
-)
-```
-
-## 🔐 Security Notes
-
-- Never commit your API keys to version control
-- Use environment variables for sensitive data
-- Enable two-factor authentication on all accounts
-- Review app permissions regularly
-
-## 🤝 Contributing
-
-Contributions are welcome! This project is built for the community, by the community.
-
-## 📄 License
-
-MIT License - Free for everyone! Spread love and happiness ❤️
-
-## 🌟 Philosophy
-
-> "Free to free, online to online, generate to post"
-> 
-> This project is dedicated to making social media management accessible to everyone, regardless of budget. We believe in the power of free tools to spread happiness and love across the internet.
+### Free Methods We Use:
+1. **Telegram Bot API** - 100% free, no limits
+2. **Discord Bot API** - 100% free
+3. **Twitter Intent URLs** - Free manual posting
+4. **Google Colab** - Free GPU for video generation
+5. **FFmpeg** - Free video processing
 
 ---
 
-Made with ❤️ for a happier, more connected world!
+## 📊 Project Structure
+
+```
+/workspace/
+├── genpost/                 # Main package
+│   ├── __init__.py
+│   ├── main.py             # CLI entry point
+│   ├── core/               # Core logic
+│   ├── scheduler/          # Automation
+│   ├── utils/              # Helpers
+│   └── data/               # Output files
+├── config.json             # Your configuration
+├── requirements.txt        # Dependencies
+├── generated_videos/       # Video output
+└── README.md              # This file
+```
+
+---
+
+## 🤝 Contributing
+
+Contributions welcome! Areas for improvement:
+- More platform integrations
+- Better AI content generation
+- Browser automation for no-API posting
+- More video templates
+- Multi-language support
+
+---
+
+## 📄 License
+
+MIT License - Free Forever! ❤️
+
+Built with love for the community. **"Free to Free, Online to Online, Generate to Post!"**
