@@ -11,50 +11,46 @@ import sys
 import time
 from pathlib import Path
 
+from genpost_supreme.core.manager import GenPostManager
+from genpost_supreme.core.generator import ContentGenerator
+from genpost_supreme.scheduler.auto_scheduler import AutoScheduler
+from genpost_supreme.utils.config import get_config
 
-def cmd_setup(args):
-    """Run setup wizard with non-interactive support"""
-    print("\n🚀 GenPost Supreme One-Time Setup\n")
-    print("=" * 50)
+
+def _setup_non_interactive(config: "get_config") -> None:
+    """Run setup in non-interactive mode, enabling default platforms."""
+    print("ℹ️ Running in non-interactive mode - skipping credential prompts")
+    print("   Configure platform credentials manually in config.json or via environment variables\n")
     
-    from genpost_supreme.utils.config import get_config
+    # Enable default free platforms without credentials
+    print("Enabling default free platforms...")
+    config.set("platforms.telegram.enabled", True)
+    config.set("platforms.discord.enabled", True)
+    config.set("platforms.twitter.enabled", True)
+    config.set("platforms.linkedin.enabled", True)
+    config.set("platforms.facebook.enabled", True)
+    config.set("platforms.instagram.enabled", True)
     
-    config = get_config()
+    # Mark as setup complete
+    config.mark_setup_complete()
     
-    # Check if running in non-interactive mode
-    non_interactive = not sys.stdin.isatty() or getattr(args, 'non_interactive', False)
-    
-    if non_interactive:
-        print("ℹ️ Running in non-interactive mode - skipping credential prompts")
-        print("   Configure platform credentials manually in config.json or via environment variables\n")
-        
-        # Enable default free platforms without credentials
-        print("Enabling default free platforms...")
-        config.set("platforms.telegram.enabled", True)
-        config.set("platforms.discord.enabled", True)
-        config.set("platforms.twitter.enabled", True)
-        config.set("platforms.linkedin.enabled", True)
-        config.set("platforms.facebook.enabled", True)
-        config.set("platforms.instagram.enabled", True)
-        
-        # Mark as setup complete
-        config.mark_setup_complete()
-        
-        print("\n" + "=" * 50)
-        print("✅ Setup complete!")
-        print("\n📊 Access Tiers:")
-        print("   Tier 1: Completely Free & Unlimited ❤️")
-        print("   Tier 2: Free with Credits (Optional)")
-        print("   Tier 3: Premium (Optional Future)")
-        print("\nNote: Add your bot tokens in config.json before using posting features")
-        print("Run with --generate to start creating content immediately!\n")
-        return
-    
+    print("\n" + "=" * 50)
+    print("✅ Setup complete!")
+    print("\n📊 Access Tiers:")
+    print("   Tier 1: Completely Free & Unlimited ❤️")
+    print("   Tier 2: Free with Credits (Optional)")
+    print("   Tier 3: Premium (Optional Future)")
+    print("\nNote: Add your bot tokens in config.json before using posting features")
+    print("Run with --generate to start creating content immediately!\n")
+
+
+def _setup_interactive(config: "get_config") -> None:
+    """Run setup in interactive mode with user prompts."""
     print("\nConfigure your platforms (leave blank to skip):\n")
     
-    # Telegram setup (recommended - free!)
-    print("✈️ TELEGRAM (Recommended - 100% Free!)")
     try:
+        # Telegram setup (recommended - free!)
+        print("✈️ TELEGRAM (Recommended - 100% Free!)")
         tg_token = input("   Bot Token (from @BotFather): ").strip()
         if tg_token:
             config.set("platforms.telegram.bot_token", tg_token)
@@ -118,14 +114,26 @@ def cmd_setup(args):
         print("   Run with --setup --non-interactive for automated setup\n")
 
 
-def cmd_auto(args):
-    """Run auto scheduler"""
-    print("\n🤖 Starting GenPost Supreme Auto Scheduler...\n")
+def cmd_setup(args: argparse.Namespace) -> None:
+    """Run setup wizard with non-interactive support."""
+    print("\n🚀 GenPost Supreme One-Time Setup\n")
     print("=" * 50)
     
-    from genpost_supreme.core.manager import GenPostManager
-    from genpost_supreme.scheduler.auto_scheduler import AutoScheduler
-    from genpost_supreme.utils.config import get_config
+    config = get_config()
+    
+    # Check if running in non-interactive mode
+    non_interactive = not sys.stdin.isatty() or getattr(args, 'non_interactive', False)
+    
+    if non_interactive:
+        _setup_non_interactive(config)
+    else:
+        _setup_interactive(config)
+
+
+def cmd_auto(args: argparse.Namespace) -> None:
+    """Run auto scheduler."""
+    print("\n🤖 Starting GenPost Supreme Auto Scheduler...\n")
+    print("=" * 50)
     
     config = get_config()
     
@@ -154,10 +162,8 @@ def cmd_auto(args):
         print("👋 Goodbye!")
 
 
-def cmd_post(args):
-    """Generate and post content"""
-    from genpost_supreme.core.manager import GenPostManager
-    
+def cmd_post(args: argparse.Namespace) -> None:
+    """Generate and post content."""
     manager = GenPostManager()
     
     # Get custom content from args.post
@@ -176,11 +182,8 @@ def cmd_post(args):
         print(f"\n✅ Done!")
 
 
-def cmd_generate(args):
-    """Generate content without posting"""
-    from genpost_supreme.core.generator import ContentGenerator
-    from genpost_supreme.utils.config import get_config
-    
+def cmd_generate(args: argparse.Namespace) -> None:
+    """Generate content without posting."""
     config = get_config()
     generator = ContentGenerator(config.get("content", {}))
     
@@ -212,10 +215,8 @@ def cmd_generate(args):
         print("-" * 50)
 
 
-def cmd_colab(args):
-    """Create Google Colab notebook"""
-    from genpost_supreme.core.manager import GenPostManager
-    
+def cmd_colab(args: argparse.Namespace) -> None:
+    """Create Google Colab notebook."""
     manager = GenPostManager()
     notebook_path = manager.create_colab_notebook(args.topic)
     
@@ -223,10 +224,8 @@ def cmd_colab(args):
     print("   Upload to Google Colab and run to generate videos!\n")
 
 
-def cmd_status(args):
-    """Show system status"""
-    from genpost_supreme.core.manager import GenPostManager
-    
+def cmd_status(args: argparse.Namespace) -> None:
+    """Show system status."""
     manager = GenPostManager()
     status = manager.get_status()
     
@@ -243,8 +242,8 @@ def cmd_status(args):
     print("\n🆓 Philosophy: Free to Free, Online to Online, Generate to Post!\n")
 
 
-def cmd_server(args):
-    """Start the FastAPI backend server"""
+def cmd_server(args: argparse.Namespace) -> None:
+    """Start the FastAPI backend server."""
     print("\n🌐 Starting GenPost Supreme API Server...\n")
     
     try:
