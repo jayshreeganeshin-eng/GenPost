@@ -1,0 +1,104 @@
+{
+  "version": "1.0.0",
+  "created_at": "2026-06-06T03:57:58.465249",
+  "updated_at": "2026-06-06T03:57:58.465259",
+  "user": {
+    "name": "User",
+    "timezone": "UTC",
+    "language": "en"
+  },
+  "platforms": {
+    "twitter": {
+      "enabled": false,
+      "method": "api",
+      "credentials": {}
+    },
+    "facebook": {
+      "enabled": false,
+      "method": "api",
+      "credentials": {}
+    },
+    "instagram": {
+      "enabled": false,
+      "method": "api",
+      "credentials": {}
+    },
+    "linkedin": {
+      "enabled": false,
+      "method": "api",
+      "credentials": {}
+    },
+    "tiktok": {
+      "enabled": false,
+      "method": "api",
+      "credentials": {}
+    },
+    "youtube": {
+      "enabled": false,
+      "method": "api",
+      "credentials": {}
+    },
+    "reddit": {
+      "enabled": false,
+      "method": "api",
+      "credentials": {}
+    },
+    "telegram": {
+      "enabled": true,
+      "method": "bot",
+      "credentials": {}
+    },
+    "discord": {
+      "enabled": true,
+      "method": "bot",
+      "credentials": {}
+    },
+    "pinterest": {
+      "enabled": false,
+      "method": "api",
+      "credentials": {}
+    }
+  },
+  "scheduler": {
+    "enabled": true,
+    "default_times": [
+      "09:00",
+      "12:00",
+      "18:00"
+    ],
+    "timezone": "UTC",
+    "smart_timing": true,
+    "retry_attempts": 3,
+    "retry_delay": 300
+  },
+  "content": {
+    "default_topics": [
+      "motivation",
+      "technology",
+      "news",
+      "lifestyle"
+    ],
+    "default_tone": "friendly",
+    "auto_hashtags": true,
+    "batch_size": 10,
+    "include_images": true,
+    "include_videos": false
+  },
+  "video": {
+    "default_method": "colab",
+    "default_duration": 60,
+    "resolution": "1080p",
+    "fps": 30,
+    "auto_captions": true
+  },
+  "storage": {
+    "output_dir": "./output",
+    "keep_logs_days": 30,
+    "backup_enabled": true
+  },
+  "privacy": {
+    "encrypt_credentials": true,
+    "analytics_enabled": false,
+    "telemetry_enabled": false
+  }
+}
