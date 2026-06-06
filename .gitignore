@@ -1,32 +1,32 @@
 ```
 # Python
 __pycache__/
-*.py[cod]
-*$py.class
-*.so
+*.pyc
+*.pyo
+*.pyd
 .Python
-build/
-develop-eggs/
+env/
+venv/
+.venv/
+.ENV
+.ENV.local
+.env
+.env.local
+.env.*
+.envrc
+.pytest_cache/
+.mypy_cache/
+.coverage
+coverage/
+htmlcov/
+
+# Build and distribution artifacts
 dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
+build/
 *.egg-info/
+.eggs/
 .installed.cfg
 *.egg
-
-# Virtual environments
-venv/
-ENV/
-env/
-.venv/
-.env/
 
 # IDE
 .vscode/
@@ -35,32 +35,10 @@ env/
 *.swo
 *.tmp
 
-# Logs
-*.log
-
 # OS
 .DS_Store
 Thumbs.db
 
-# Environment variables
-.env
-.env.local
-*.env.*
-
-# Coverage reports
-.coverage
-htmlcov/
-.coverage.*
-
-# Data and output files (excluding .gitkeep)
-omni_social_auto/data/*
-!omni_social_auto/data/.gitkeep
-omni_social_auto/output_images/*
-!omni_social_auto/output_images/.gitkeep
-omni_social_auto/output_videos/*
-!omni_social_auto/output_videos/.gitkeep
-
-# Jupyter notebooks (if not wanted in version control)
-*.ipynb_checkpoints/
-omni_social_auto/output_videos/colab_notebook_*.ipynb
+# Logs
+*.log
 ```
