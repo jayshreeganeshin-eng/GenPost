@@ -124,7 +124,33 @@ class AuthService:
         self.tokens[token] = {
             "user_id": user_id,
             "expires_at": expiry.isoformat(),
-            "created_at": datetime.now().isoformat()
+            "created_at": datetime.now().isoformat(),
+            "type": "access"
+        }
+        
+        return token
+    
+    def create_refresh_token(self, user_id: str, expires_in: int = 604800) -> str:
+        """
+        Create a refresh token for obtaining new access tokens.
+        
+        Args:
+            user_id: User identifier
+            expires_in: Token expiration time in seconds (default 7 days)
+            
+        Returns:
+            Refresh token
+        """
+        # Generate token (simplified - in production use proper JWT)
+        token = secrets.token_urlsafe(64)
+        
+        expiry = datetime.now() + timedelta(seconds=expires_in)
+        
+        self.tokens[token] = {
+            "user_id": user_id,
+            "expires_at": expiry.isoformat(),
+            "created_at": datetime.now().isoformat(),
+            "type": "refresh"
         }
         
         return token
