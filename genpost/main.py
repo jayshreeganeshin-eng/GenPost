@@ -2,43 +2,54 @@
 """
 GenPost - Main Entry Point
 "Free to Free, Online to Online, Generate to Post!"
+
+A completely FREE, open-source social media automation suite.
 """
 
 import argparse
 import sys
-import time
 from pathlib import Path
+from typing import Optional
 
-def cmd_setup(args):
-    """Run non-interactive setup for automated environments"""
+from .utils.config import get_config
+from .core.manager import GenPostManager
+from .core.generator import ContentGenerator
+
+
+def cmd_setup(args: argparse.Namespace) -> None:
+    """Run non-interactive setup for automated environments."""
     print("\n🚀 GenPost One-Time Setup\n")
-    
-    from .utils.config import get_config
     
     config = get_config()
     
     # Check if running in non-interactive mode (CI/CD, containers, etc.)
-    import sys
     non_interactive = not sys.stdin.isatty() or getattr(args, 'non_interactive', False)
     
     if non_interactive:
-        print("ℹ️ Running in non-interactive mode - skipping credential prompts")
-        print("   Configure platform credentials manually in config.json or via environment variables\n")
-        
-        # Enable default free platforms without credentials
-        print("Enabling default free platforms...")
-        config.set("platforms.telegram.enabled", True)
-        config.set("platforms.discord.enabled", True)
-        config.set("platforms.twitter.enabled", True)
-        config.set("platforms.linkedin.enabled", True)
-        
-        # Mark as setup complete
-        config.mark_setup_complete()
-        
-        print("\n✅ Setup complete!")
-        print("   Note: Add your bot tokens in config.json before using posting features")
-        print("   Run with --generate to start creating content immediately\n")
+        _setup_non_interactive(config)
         return
+    
+    _setup_interactive(config)
+
+
+def _setup_non_interactive(config) -> None:
+    """Configure for non-interactive environments."""
+    print("ℹ️ Running in non-interactive mode - skipping credential prompts")
+    print("   Configure platform credentials manually in config.json or via environment variables\n")
+    
+    # Enable default free platforms without credentials
+    print("Enabling default free platforms...")
+    config.set("platforms.telegram.enabled", True)
+    config.set("platforms.discord.enabled", True)
+    config.set("platforms.twitter.enabled", True)
+    config.set("platforms.linkedin.enabled", True)
+    
+    # Mark as setup complete
+    config.mark_setup_complete()
+    
+    print("\n✅ Setup complete!")
+    print("   Note: Add your bot tokens in config.json before using posting features")
+    print("   Run with --generate to start creating content immediately\n")
     
     print("Configure your platforms (leave blank to skip):\n")
     
