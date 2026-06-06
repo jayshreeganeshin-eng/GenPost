@@ -1,29 +1,10 @@
 ```
-# Dependencies
+# Python
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
+*.py[cod]
+*$py.class
+*.so
 .Python
-venv/
-.venv/
-env/
-ENV/
-.ENV/
-pip-log.txt
-pip-delete-this-directory.txt
-.tox/
-.coverage
-.coverage.*
-.cache
-nosetests.xml
-coverage.xml
-*.cover
-*.log
-.DS_Store
-Thumbs.db
-
-# Build and distribution artifacts
 build/
 develop-eggs/
 dist/
@@ -40,37 +21,46 @@ wheels/
 .installed.cfg
 *.egg
 
-# Environment variables
-.env
-.venv.bak
-.venv.tar.gz
-.env.*
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+.env/
 
-# IDE specific
+# IDE
 .vscode/
 .idea/
 *.swp
 *.swo
-*~
+*.tmp
+
+# Logs
+*.log
+
+# OS
 .DS_Store
 Thumbs.db
 
-# Logs
-logs/
-*.log
+# Environment variables
+.env
+.env.local
+*.env.*
 
-# Runtime
-.pytest_cache/
-.mypy_cache/
-.hypothesis/
+# Coverage reports
+.coverage
+htmlcov/
+.coverage.*
 
-# Output directories (based on your project structure)
-genpost_infinity/output/logs/
-genpost_infinity/output/images/
-genpost_infinity/output/videos/
-genpost_infinity/output/notebooks/
-genpost_infinity/templates/images/
-genpost_infinity/templates/posts/
-genpost_infinity/templates/seo/
-genpost_infinity/templates/videos/
+# Data and output files (excluding .gitkeep)
+omni_social_auto/data/*
+!omni_social_auto/data/.gitkeep
+omni_social_auto/output_images/*
+!omni_social_auto/output_images/.gitkeep
+omni_social_auto/output_videos/*
+!omni_social_auto/output_videos/.gitkeep
+
+# Jupyter notebooks (if not wanted in version control)
+*.ipynb_checkpoints/
+omni_social_auto/output_videos/colab_notebook_*.ipynb
 ```

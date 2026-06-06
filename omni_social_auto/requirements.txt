@@ -1,0 +1,46 @@
+# OMNI SOCIAL AUTO - Requirements
+# 100% Free & Open Source Dependencies
+
+# Google APIs (Free Tier)
+google-auth>=2.53.0
+google-auth-oauthlib>=1.4.0
+google-auth-httplib2>=0.4.0
+google-api-python-client>=2.197.0
+
+# AI & Machine Learning (Free)
+huggingface_hub>=0.33.0
+transformers>=4.30.0
+
+# Video Processing
+moviepy>=2.2.1
+imageio>=2.37.0
+imageio-ffmpeg>=0.6.0
+
+# Image Processing
+pillow>=11.0.0
+
+# Scheduling
+apscheduler>=3.11.0
+
+# Utilities
+requests>=2.34.0
+python-dotenv>=1.1.0
+pytz>=2025.0
+tqdm>=4.67.0
+colorama>=0.4.6
+
+# Social Media (Free Methods)
+python-telegram-bot>=21.0
+discord.py>=2.3.0
+praw>=7.7.0
+
+# Data Handling
+json5>=0.9.0
+pyyaml>=6.0.0
+
+# Logging & Monitoring
+logging-color-formatter>=1.0.0
+
+# Optional: For advanced features
+# pysrt (subtitles)
+# mutagen (audio metadata)
