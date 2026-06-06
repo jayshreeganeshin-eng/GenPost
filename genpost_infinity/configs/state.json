@@ -1,0 +1,19 @@
+{
+  "last_run": null,
+  "next_run": null,
+  "total_posts": 0,
+  "total_videos": 0,
+  "total_images": 0,
+  "posts_by_platform": {},
+  "last_post_time": {},
+  "scheduled_jobs": [],
+  "queue": [],
+  "failures": [],
+  "statistics": {
+    "success_count": 0,
+    "failure_count": 0,
+    "retry_count": 0
+  },
+  "content_cache": {},
+  "rate_limits": {}
+}
