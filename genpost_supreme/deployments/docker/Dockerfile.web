@@ -1,0 +1,68 @@
+# GenPost Supreme Web GUI Dockerfile
+# Next.js 14 App Router with React 18
+
+FROM node:20-alpine as base
+
+WORKDIR /app
+
+# Enable corepack for pnpm/yarn
+RUN corepack enable
+
+# ============================================================================
+# Dependencies Stage
+# ============================================================================
+
+FROM base as deps
+
+COPY web_gui/package*.json ./
+RUN npm install --frozen-lockfile || npm install
+
+# ============================================================================
+# Builder Stage
+# ============================================================================
+
+FROM base as builder
+
+COPY --from=deps /app/node_modules ./node_modules
+COPY web_gui/ .
+
+# Build arguments for environment variables
+ARG NEXT_PUBLIC_API_URL=http://localhost:8000
+ARG NEXT_PUBLIC_WS_URL=ws://localhost:8000/ws
+
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL \
+    NEXT_PUBLIC_WS_URL=$NEXT_PUBLIC_WS_URL
+
+RUN npm run build
+
+# ============================================================================
+# Production Stage
+# ============================================================================
+
+FROM node:20-alpine as production
+
+WORKDIR /app
+
+ENV NODE_ENV=production \
+    NEXT_TELEMETRY_DISABLED=1
+
+# Create non-root user
+RUN addgroup -g 1001 -S nodejs && \
+    adduser -S nextjs -u 1001
+
+# Copy built assets
+COPY --from=builder /app/public ./public
+COPY --from=builder /app/.next/standalone ./
+COPY --from=builder /app/.next/static ./.next/static
+
+# Set ownership
+RUN chown -R nextjs:nodejs /app
+
+USER nextjs
+
+EXPOSE 3000
+
+ENV PORT=3000 \
+    HOSTNAME="0.0.0.0"
+
+CMD ["node", "server.js"]
