@@ -10,15 +10,12 @@ from pathlib import Path
 from datetime import datetime
 import json
 
-# Add parent directory to path
-sys.path.insert(0, str(Path(__file__).parent.parent))
-
 from omni_social_auto.utils import config_manager, logger
 from omni_social_auto.core.orchestrator import OmniOrchestrator
 
 
-def print_banner():
-    """Print beautiful banner"""
+def print_banner() -> None:
+    """Print beautiful banner."""
     banner = """
     ╔═══════════════════════════════════════════════════════════╗
     ║                                                           ║
@@ -33,8 +30,8 @@ def print_banner():
     print(banner)
 
 
-def cmd_setup(args):
-    """Run setup wizard"""
+def cmd_setup(args: argparse.Namespace) -> int:
+    """Run setup wizard."""
     print("\n🎯 Starting One-Time Setup Wizard...\n")
     success = config_manager.setup_wizard()
     if success:
@@ -42,8 +39,8 @@ def cmd_setup(args):
     return 0 if success else 1
 
 
-def cmd_status(args):
-    """Show system status"""
+def cmd_status(args: argparse.Namespace) -> int:
+    """Show system status."""
     print("\n📊 SYSTEM STATUS\n")
     print("="*60)
     
@@ -86,8 +83,8 @@ def cmd_status(args):
     return 0
 
 
-def cmd_generate(args):
-    """Generate content"""
+def cmd_generate(args: argparse.Namespace) -> int:
+    """Generate content."""
     print("\n🎨 Generating Content...\n")
     
     orchestrator = OmniOrchestrator()
@@ -130,8 +127,8 @@ def cmd_generate(args):
     return 0
 
 
-def cmd_video(args):
-    """Generate video"""
+def cmd_video(args: argparse.Namespace) -> int:
+    """Generate video."""
     print(f"\n🎬 Creating Video (Method: {args.method})...\n")
     
     orchestrator = OmniOrchestrator()
@@ -154,8 +151,8 @@ def cmd_video(args):
     return 0
 
 
-def cmd_colab(args):
-    """Create Colab notebook"""
+def cmd_colab(args: argparse.Namespace) -> int:
+    """Create Colab notebook."""
     print("\n🔬 Creating Google Colab Notebook...\n")
     
     orchestrator = OmniOrchestrator()
@@ -175,8 +172,8 @@ def cmd_colab(args):
     return 0
 
 
-def cmd_post(args):
-    """Post content"""
+def cmd_post(args: argparse.Namespace) -> int:
+    """Post content."""
     print(f"\n📤 Posting to {args.platform}...\n")
     
     orchestrator = OmniOrchestrator()
@@ -194,8 +191,8 @@ def cmd_post(args):
     return 0 if success else 1
 
 
-def cmd_auto(args):
-    """Start automatic mode"""
+def cmd_auto(args: argparse.Namespace) -> int:
+    """Start automatic mode."""
     print("\n🤖 Starting AUTOMATIC MODE...\n")
     print("="*60)
     print("✨ OMNI SOCIAL AUTO is now running 24/7!")
@@ -211,8 +208,8 @@ def cmd_auto(args):
     return 0
 
 
-def cmd_backup(args):
-    """Backup to Google Drive"""
+def cmd_backup(args: argparse.Namespace) -> int:
+    """Backup to Google Drive."""
     print("\n💾 Backing up to Google Drive...\n")
     
     orchestrator = OmniOrchestrator()
