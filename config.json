@@ -1,40 +1,90 @@
 {
-  "api_keys": {
-    "twitter": "",
-    "facebook": "",
-    "instagram": "",
-    "linkedin": "",
-    "tiktok": "",
-    "pinterest": ""
+  "version": "3.0.0",
+  "setup_completed": false,
+  "platforms": {
+    "twitter": {
+      "enabled": true,
+      "use_api": false,
+      "api_key": "",
+      "api_secret": "",
+      "access_token": "",
+      "access_token_secret": "",
+      "bearer_token": ""
+    },
+    "facebook": {
+      "enabled": false,
+      "use_api": false,
+      "page_id": "",
+      "access_token": ""
+    },
+    "instagram": {
+      "enabled": false,
+      "use_api": false,
+      "username": "",
+      "password": "",
+      "access_token": ""
+    },
+    "linkedin": {
+      "enabled": true,
+      "use_api": false,
+      "client_id": "",
+      "client_secret": "",
+      "access_token": ""
+    },
+    "tiktok": {
+      "enabled": false,
+      "use_api": false,
+      "client_key": "",
+      "client_secret": "",
+      "access_token": ""
+    },
+    "telegram": {
+      "enabled": true,
+      "use_api": true,
+      "bot_token": "",
+      "channel_id": ""
+    },
+    "discord": {
+      "enabled": true,
+      "use_api": true,
+      "bot_token": "",
+      "channel_id": ""
+    },
+    "reddit": {
+      "enabled": false,
+      "use_api": false,
+      "client_id": "",
+      "client_secret": "",
+      "username": "",
+      "password": "",
+      "subreddit": ""
+    }
   },
-  "automation": {
-    "browser": "chrome",
-    "headless": true,
-    "delay_between_actions": 2,
-    "max_retries": 3
-  },
-  "video_generation": {
-    "default_method": "google_colab",
-    "resolution": "1080p",
-    "format": "mp4",
-    "fps": 30,
-    "audio_bitrate": "192k",
-    "video_codec": "libx264"
-  },
-  "telegram": {
-    "bot_token": "",
-    "channel_id": "",
-    "group_id": ""
+  "scheduler": {
+    "enabled": true,
+    "timezone": "UTC",
+    "post_times": ["09:00", "12:00", "18:00"],
+    "interval_minutes": 180,
+    "max_posts_per_day": 10
   },
   "content": {
-    "default_language": "en",
+    "default_tone": "friendly",
+    "languages": ["en"],
     "auto_hashtags": true,
-    "max_hashtags": 10,
-    "tone": "friendly"
+    "include_emojis": true,
+    "topics": ["technology", "motivation", "news"]
   },
-  "scheduling": {
-    "timezone": "UTC",
-    "default_time": "09:00",
-    "batch_size": 5
+  "video": {
+    "method": "colab",
+    "resolution": "1080p",
+    "duration_seconds": 30,
+    "output_dir": "generated_videos"
+  },
+  "automation": {
+    "auto_retry": true,
+    "max_retries": 3,
+    "retry_delay_seconds": 60,
+    "log_level": "INFO",
+    "notify_on_error": true
   }
 }

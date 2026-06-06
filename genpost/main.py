@@ -118,8 +118,11 @@ def cmd_generate(args):
     config = get_config()
     generator = ContentGenerator(config.get("content", {}))
     
+    # Get custom content if provided
+    custom_content = getattr(args, 'content', None)
+    
     if args.type == "post":
-        content = generator.generate_post(args.topic, args.platform, custom_content=args.content)
+        content = generator.generate_post(args.topic, args.platform, custom_content=custom_content)
         print(f"\n📝 Generated {args.platform} post:\n")
         print(content)
         
