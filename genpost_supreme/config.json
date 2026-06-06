@@ -1,0 +1,100 @@
+# GenPost Supreme Configuration
+# "Free to Free, Online to Online, Generate to Post!"
+
+{
+  "version": "3.0.0",
+  "setup_completed": false,
+  "platforms": {
+    "twitter": {
+      "enabled": true,
+      "use_api": false,
+      "bearer_token": ""
+    },
+    "facebook": {
+      "enabled": false,
+      "use_api": false,
+      "access_token": "",
+      "page_id": ""
+    },
+    "instagram": {
+      "enabled": false,
+      "use_api": false,
+      "access_token": ""
+    },
+    "linkedin": {
+      "enabled": true,
+      "use_api": false,
+      "access_token": ""
+    },
+    "telegram": {
+      "enabled": true,
+      "use_api": true,
+      "bot_token": "",
+      "channel_id": "@your_channel"
+    },
+    "discord": {
+      "enabled": true,
+      "use_api": true,
+      "bot_token": "",
+      "channel_id": ""
+    },
+    "reddit": {
+      "enabled": false,
+      "use_api": false,
+      "client_id": "",
+      "client_secret": "",
+      "subreddit": "technology"
+    },
+    "tiktok": {
+      "enabled": false,
+      "use_api": false,
+      "access_token": ""
+    },
+    "youtube": {
+      "enabled": false,
+      "use_api": false,
+      "api_key": ""
+    },
+    "pinterest": {
+      "enabled": false,
+      "use_api": false,
+      "access_token": ""
+    }
+  },
+  "scheduler": {
+    "enabled": true,
+    "timezone": "UTC",
+    "post_times": ["09:00", "12:00", "18:00"],
+    "max_posts_per_day": 10
+  },
+  "content": {
+    "default_tone": "friendly",
+    "languages": ["en"],
+    "auto_hashtags": true,
+    "include_emojis": true,
+    "topics": ["technology", "motivation", "news", "lifestyle", "business"],
+    "max_hashtags": 10
+  },
+  "video": {
+    "method": "colab",
+    "resolution": "1080p",
+    "duration_seconds": 30,
+    "output_dir": "generated_videos"
+  },
+  "automation": {
+    "auto_retry": true,
+    "max_retries": 3,
+    "retry_delay_seconds": 60,
+    "log_level": "INFO"
+  },
+  "tier": {
+    "current": "free_unlimited",
+    "credits": -1,
+    "features": {
+      "ai_models": ["gpt-4", "claude", "gemini", "llama", "mistral"],
+      "platforms": "all",
+      "scheduling": "unlimited",
+      "storage": "local"
+    }
+  }
+}
