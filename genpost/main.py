@@ -10,54 +10,82 @@ import time
 from pathlib import Path
 
 def cmd_setup(args):
-    """Run interactive setup"""
+    """Run non-interactive setup for automated environments"""
     print("\n🚀 GenPost One-Time Setup\n")
     
     from .utils.config import get_config
     
     config = get_config()
     
+    # Check if running in non-interactive mode (CI/CD, containers, etc.)
+    import sys
+    non_interactive = not sys.stdin.isatty() or getattr(args, 'non_interactive', False)
+    
+    if non_interactive:
+        print("ℹ️ Running in non-interactive mode - skipping credential prompts")
+        print("   Configure platform credentials manually in config.json or via environment variables\n")
+        
+        # Enable default free platforms without credentials
+        print("Enabling default free platforms...")
+        config.set("platforms.telegram.enabled", True)
+        config.set("platforms.discord.enabled", True)
+        config.set("platforms.twitter.enabled", True)
+        config.set("platforms.linkedin.enabled", True)
+        
+        # Mark as setup complete
+        config.mark_setup_complete()
+        
+        print("\n✅ Setup complete!")
+        print("   Note: Add your bot tokens in config.json before using posting features")
+        print("   Run with --generate to start creating content immediately\n")
+        return
+    
     print("Configure your platforms (leave blank to skip):\n")
     
     # Telegram setup (recommended - free!)
     print("✈️ TELEGRAM (Recommended - 100% Free!)")
-    tg_token = input("   Bot Token (from @BotFather): ").strip()
-    if tg_token:
-        config.set("platforms.telegram.bot_token", tg_token)
-        config.set("platforms.telegram.enabled", True)
-        channel_id = input("   Channel ID (optional): ").strip()
-        if channel_id:
-            config.set("platforms.telegram.channel_id", channel_id)
-    
-    # Discord setup
-    print("\n🎮 DISCORD")
-    dc_token = input("   Bot Token: ").strip()
-    if dc_token:
-        config.set("platforms.discord.bot_token", dc_token)
-        config.set("platforms.discord.enabled", True)
-        channel_id = input("   Channel ID: ").strip()
-        if channel_id:
-            config.set("platforms.discord.channel_id", channel_id)
-    
-    # Twitter (optional)
-    print("\n🐦 TWITTER (Optional)")
-    tw_token = input("   Bearer Token (optional): ").strip()
-    if tw_token:
-        config.set("platforms.twitter.bearer_token", tw_token)
-        config.set("platforms.twitter.use_api", True)
-    
-    # Scheduler setup
-    print("\n⏰ SCHEDULER")
-    print(f"   Current times: {config.get('scheduler.post_times')}")
-    times_input = input("   New times (comma-separated, e.g., 09:00,14:00,20:00): ").strip()
-    if times_input:
-        times = [t.strip() for t in times_input.split(",")]
-        config.set("scheduler.post_times", times)
-    
-    # Save configuration
-    config.mark_setup_complete()
-    
-    print("\n✅ Setup complete! Run with --auto to start automatic posting\n")
+    try:
+        tg_token = input("   Bot Token (from @BotFather): ").strip()
+        if tg_token:
+            config.set("platforms.telegram.bot_token", tg_token)
+            config.set("platforms.telegram.enabled", True)
+            channel_id = input("   Channel ID (optional): ").strip()
+            if channel_id:
+                config.set("platforms.telegram.channel_id", channel_id)
+        
+        # Discord setup
+        print("\n🎮 DISCORD")
+        dc_token = input("   Bot Token: ").strip()
+        if dc_token:
+            config.set("platforms.discord.bot_token", dc_token)
+            config.set("platforms.discord.enabled", True)
+            channel_id = input("   Channel ID: ").strip()
+            if channel_id:
+                config.set("platforms.discord.channel_id", channel_id)
+        
+        # Twitter (optional)
+        print("\n🐦 TWITTER (Optional)")
+        tw_token = input("   Bearer Token (optional): ").strip()
+        if tw_token:
+            config.set("platforms.twitter.bearer_token", tw_token)
+            config.set("platforms.twitter.use_api", True)
+        
+        # Scheduler setup
+        print("\n⏰ SCHEDULER")
+        print(f"   Current times: {config.get('scheduler.post_times')}")
+        times_input = input("   New times (comma-separated, e.g., 09:00,14:00,20:00): ").strip()
+        if times_input:
+            times = [t.strip() for t in times_input.split(",")]
+            config.set("scheduler.post_times", times)
+        
+        # Save configuration
+        config.mark_setup_complete()
+        
+        print("\n✅ Setup complete! Run with --auto to start automatic posting\n")
+    except EOFError:
+        # Handle piped input or non-interactive environments
+        print("\n⚠️ Interactive input not available")
+        print("   Run with --setup --non-interactive for automated setup\n")
 
 
 def cmd_auto(args):
