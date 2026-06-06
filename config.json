@@ -1,6 +1,6 @@
 {
   "version": "3.0.0",
-  "setup_completed": false,
+  "setup_completed": true,
   "platforms": {
     "twitter": {
       "enabled": true,
@@ -12,13 +12,13 @@
       "bearer_token": ""
     },
     "facebook": {
-      "enabled": false,
+      "enabled": true,
       "use_api": false,
       "page_id": "",
       "access_token": ""
     },
     "instagram": {
-      "enabled": false,
+      "enabled": true,
       "use_api": false,
       "username": "",
       "password": "",
@@ -58,21 +58,44 @@
       "username": "",
       "password": "",
       "subreddit": ""
+    },
+    "youtube": {
+      "enabled": false,
+      "use_api": false,
+      "api_key": "",
+      "client_id": "",
+      "client_secret": ""
+    },
+    "pinterest": {
+      "enabled": false,
+      "use_api": false,
+      "access_token": ""
     }
   },
   "scheduler": {
     "enabled": true,
     "timezone": "UTC",
-    "post_times": ["09:00", "12:00", "18:00"],
+    "post_times": [
+      "09:00",
+      "12:00",
+      "18:00"
+    ],
     "interval_minutes": 180,
     "max_posts_per_day": 10
   },
   "content": {
     "default_tone": "friendly",
-    "languages": ["en"],
+    "languages": [
+      "en"
+    ],
     "auto_hashtags": true,
     "include_emojis": true,
-    "topics": ["technology", "motivation", "news"]
+    "topics": [
+      "technology",
+      "motivation",
+      "news"
+    ],
+    "max_hashtags": 10
   },
   "video": {
     "method": "colab",
@@ -86,5 +109,21 @@
     "retry_delay_seconds": 60,
     "log_level": "INFO",
     "notify_on_error": true
+  },
+  "tier": {
+    "current": "free_unlimited",
+    "credits": -1,
+    "features": {
+      "ai_models": [
+        "gpt-4",
+        "claude",
+        "gemini",
+        "llama",
+        "mistral"
+      ],
+      "platforms": "all",
+      "scheduling": "unlimited",
+      "storage": "local"
+    }
   }
 }
